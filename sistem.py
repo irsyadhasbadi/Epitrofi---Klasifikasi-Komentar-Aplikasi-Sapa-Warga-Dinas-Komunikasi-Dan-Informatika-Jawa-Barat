@@ -75,13 +75,13 @@ st.markdown(sidebar_style, unsafe_allow_html=True)
 st.title('Epitrofi')
 
 # Load Data
-data = pd.read_csv('cleandf.csv')
-data_dukungan = pd.read_csv('dukungan.csv')
-data_kritik = pd.read_csv('kritik.csv')
+data = pd.read_csv("D:\FILE KULIAH\sistem\sistem\Dataset\cleandf.csv")
+data_dukungan = pd.read_csv("D:\FILE KULIAH\sistem\sistem\Dataset\dukungan.csv")
+data_kritik = pd.read_csv("D:\FILE KULIAH\sistem\sistem\Dataset\kritik.csv")
 
 with st.sidebar:
     st.markdown('<div class="logo-container">', unsafe_allow_html=True)
-    logo_path = 'D:\FILE KULIAH\sistem\sistem\logodiskominfo.png'
+    logo_path = 'D:\FILE KULIAH\sistem\sistem\Gambar\logodiskominfo.png'
     st.image(logo_path, use_column_width=False, width=250)  # Adjust logo size
     st.markdown('</div>', unsafe_allow_html=True)
 
@@ -288,11 +288,11 @@ if selected == 'Saran':
     # Siapkan data untuk treemap berdasarkan pilihan
     if data_type == 'Kritik':
         df_treemap = data_kritik.head(10)  # Data Kritik untuk Treemap, ambil 10 teratas
-        csv_file = 'kritik_cleaned_text.csv'  # File CSV untuk kalimat terkait
+        csv_file = 'D:\FILE KULIAH\sistem\sistem\Dataset\kritik_cleaned_text.csv'  # File CSV untuk kalimat terkait
     else:
         data_dukungan = data_dukungan[~data_dukungan['word'].isin(['sambara', 'pakai','data'])]
         df_treemap = data_dukungan.head(10)  # Data Dukungan untuk Treemap, ambil 10 teratas
-        csv_file = 'dukungan_cleaned_text.csv'  # File CSV untuk kalimat terkait
+        csv_file = 'D:\FILE KULIAH\sistem\sistem\Dataset\dukungan_cleaned_text.csv'  # File CSV untuk kalimat terkait
 
     # Membuat treemap
     fig = create_treemap(df_treemap)
